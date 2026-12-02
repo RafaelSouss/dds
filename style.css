@@ -357,8 +357,8 @@ footer p{
 }
 
 .footer-youtube img {
-    width: 28px;
-    height: 20px;
+    width: 40px;
+    height: 40px;
 
 @media (max-width: 900px){
     .showcase-grid{
