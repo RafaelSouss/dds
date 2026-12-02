@@ -335,6 +335,29 @@ footer p{
     width: 28px;
     height: 20px;
 
+.footer-youtube {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    background-color: rgba(255, 255, 255, 0.06);
+    padding: 15px 20px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.footer-youtube:hover {
+    background-color: rgba(255, 0, 0, 0.2);
+    border-color: #ff0000;
+}
+
+.footer-youtube img {
+    width: 28px;
+    height: 20px;
+
 @media (max-width: 900px){
     .showcase-grid{
         grid-template-columns: 1fr;
