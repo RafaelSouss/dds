@@ -1,55 +1,74 @@
-*{
+/* ==============================
+   CONFIGURAÇÕES GERAIS
+============================== */
+
+* {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
     scroll-behavior: smooth;
 }
 
-body{
+body {
     background-color: rgba(6, 0, 13, 0.95);
     color: white;
     font-family: "Poppins", sans-serif;
+    overflow-x: hidden;
 }
 
-header{
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ==============================
+   CABEÇALHO E MENU
+============================== */
+
+header {
     width: 100%;
     display: flex;
-    padding: 2% 4%;
+    padding: 16px 4%;
     justify-content: space-between;
     align-items: center;
     position: fixed;
+    top: 0;
+    left: 0;
     z-index: 100;
+    background-color: rgba(6, 0, 13, 0.65);
+    backdrop-filter: blur(12px);
+    gap: 20px;
 }
 
-.logotipo{
+.logotipo {
     width: 75px;
     height: 75px;
+    object-fit: contain;
 }
 
-ul{
+nav ul {
     display: flex;
     gap: 24px;
     list-style: none;
     align-items: center;
     background-color: rgba(95, 95, 95, 0.4);
-    padding: 14px 24px;
+    padding: 10px 24px;
     border-radius: 12px;
     backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-ul li a{
+nav ul li a {
     color: white;
     text-decoration: none;
     font-weight: 500;
     transition: color 0.3s;
 }
 
-ul li a:hover{
+nav ul li a:hover {
     color: #a855f7;
 }
 
-/* Estilo do ícone do Instagram no Menu */
 .insta-link {
     display: flex;
     align-items: center;
@@ -62,80 +81,97 @@ ul li a:hover{
 }
 
 .insta-icone {
-    width: 50px;
-    height: 50px;
+    width: 42px;
+    height: 42px;
     object-fit: contain;
 }
 
-section{
+/* ==============================
+   SEÇÃO INICIAL
+============================== */
+
+section {
     width: 100%;
     display: flex;
     flex-direction: column;
+    scroll-margin-top: 110px;
 }
 
-.secao1{
+.secao1 {
     background-image: url('imagens/cururu.jpeg');
     background-size: cover;
     background-position: center;
-    height: 100vh;
+    min-height: 100vh;
     justify-content: center;
     align-items: center;
-    padding: 0 20px;
+    padding: 120px 20px 40px;
 }
 
-h1{
-    font-size: 8vw;
+h1 {
+    font-size: clamp(3rem, 8vw, 7rem);
     color: rgb(137, 137, 137);
     mix-blend-mode: color-dodge;
     text-align: center;
 }
 
-.secao1 h2{
+.secao1 h2 {
     text-align: center;
     font-weight: 400;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    max-width: 850px;
+    margin: 0 auto;
 }
 
-.secao2, .secao3{
+/* ==============================
+   SEÇÕES 2 E 3
+============================== */
+
+.secao2,
+.secao3 {
     min-height: 100vh;
     justify-content: center;
     align-items: center;
     padding: 100px 6%;
 }
 
-.secao3{
+.secao3 {
     background-color: rgba(255, 255, 255, 0.02);
     border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.container{
+.container {
     max-width: 1150px;
     width: 100%;
 }
 
-.titulo-secao{
-    font-size: 2.5rem;
+.titulo-secao {
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
     text-align: center;
     margin-bottom: 10px;
 }
 
-.titulo-secao span{
+.titulo-secao span {
     color: #a855f7;
 }
 
-.subtitulo-secao{
+.subtitulo-secao {
     text-align: center;
     color: #b3b3b3;
     margin-bottom: 50px;
-    font-size: 1.1rem;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
 }
 
-.cards-grid{
+/* ==============================
+   CARDS DE MOTIVOS
+============================== */
+
+.cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     gap: 24px;
 }
 
-.card{
+.card {
     background-color: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(15px);
@@ -144,12 +180,12 @@ h1{
     transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
-.card:hover{
+.card:hover {
     transform: translateY(-8px);
     border-color: #a855f7;
 }
 
-.numero{
+.numero {
     display: inline-block;
     font-size: 0.9rem;
     font-weight: 700;
@@ -160,34 +196,39 @@ h1{
     margin-bottom: 16px;
 }
 
-.card h3{
+.card h3 {
     font-size: 1.3rem;
     margin-bottom: 12px;
 }
 
-.card p{
+.card p {
     font-size: 0.95rem;
     color: #cccccc;
     line-height: 1.6;
 }
 
-/* Seção 3: Print + Linguagens */
-.showcase-grid{
+/* ==============================
+   SEÇÃO DE TECNOLOGIAS
+============================== */
+
+.showcase-grid {
     display: grid;
     grid-template-columns: 1.1fr 1fr;
     gap: 40px;
     align-items: center;
+    min-width: 0;
 }
 
-.print-box{
+.print-box {
     background-color: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    min-width: 0;
 }
 
-.barra-janela{
+.barra-janela {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -196,46 +237,57 @@ h1{
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.bolinha{
+.bolinha {
     width: 12px;
     height: 12px;
     border-radius: 50%;
+    flex-shrink: 0;
 }
 
-.vermelha{ background-color: #ff5f56; }
-.amarela{ background-color: #ffbd2e; }
-.verde{ background-color: #27c93f; }
+.vermelha {
+    background-color: #ff5f56;
+}
 
-.nome-arquivo{
+.amarela {
+    background-color: #ffbd2e;
+}
+
+.verde {
+    background-color: #27c93f;
+}
+
+.nome-arquivo {
     margin-left: 8px;
     font-size: 0.85rem;
     color: #a1a1aa;
+    overflow-wrap: anywhere;
 }
 
-.print-box img{
+.print-box img {
     width: 100%;
     display: block;
     transition: transform 0.4s ease;
 }
 
-.print-box:hover img{
+.print-box:hover img {
     transform: scale(1.02);
 }
 
-.legenda-print{
+.legenda-print {
     padding: 14px 18px;
     font-size: 0.9rem;
     color: #b3b3b3;
     text-align: center;
 }
 
-.tech-lista{
+.tech-lista {
     display: flex;
     flex-direction: column;
     gap: 18px;
+    min-width: 0;
 }
 
-.tech-item{
+.tech-item {
     background-color: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
     padding: 20px 24px;
@@ -243,12 +295,12 @@ h1{
     transition: border-color 0.3s ease, transform 0.3s ease;
 }
 
-.tech-item:hover{
+.tech-item:hover {
     border-color: #a855f7;
     transform: translateX(6px);
 }
 
-.badge{
+.badge {
     display: inline-block;
     font-size: 0.75rem;
     font-weight: 600;
@@ -261,19 +313,22 @@ h1{
     margin-bottom: 8px;
 }
 
-.tech-item h3{
+.tech-item h3 {
     font-size: 1.2rem;
     margin-bottom: 6px;
 }
 
-.tech-item p{
+.tech-item p {
     font-size: 0.92rem;
     color: #cccccc;
     line-height: 1.5;
 }
 
-/* Rodapé */
-footer{
+/* ==============================
+   RODAPÉ
+============================== */
+
+footer {
     padding: 40px 6%;
     background-color: rgba(0, 0, 0, 0.6);
     display: flex;
@@ -284,84 +339,233 @@ footer{
     border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-footer p{
+footer p {
     color: #a1a1aa;
     font-size: 0.9rem;
 }
 
-.footer-insta{
+.footer-insta,
+.footer-youtube {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
     color: white;
     text-decoration: none;
     font-weight: 500;
     background-color: rgba(255, 255, 255, 0.06);
-    padding: 10px 20px;
+    padding: 12px 20px;
     border-radius: 30px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     transition: background-color 0.3s, border-color 0.3s;
 }
 
-.footer-insta:hover{
+.footer-insta:hover {
     background-color: rgba(168, 85, 247, 0.2);
     border-color: #a855f7;
 }
 
-.footer-insta img{
-    width: 40px;
-    height: 40px;
-}
-.footer-youtube {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: white;
-    text-decoration: none;
-    font-weight: 500;
-    background-color: rgba(255, 255, 255, 0.06);
-    padding: 15px 20px;
-    border-radius: 30px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: background-color 0.3s, border-color 0.3s;
-}
-
 .footer-youtube:hover {
     background-color: rgba(255, 0, 0, 0.2);
     border-color: #ff0000;
 }
 
-.footer-youtube img {
-    width: 28px;
-    height: 20px;
-
-}
-
-.footer-youtube {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: white;
-    text-decoration: none;
-    font-weight: 500;
-    background-color: rgba(255, 255, 255, 0.06);
-    padding: 15px 20px;
-    border-radius: 30px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: background-color 0.3s, border-color 0.3s;
-}
-
-.footer-youtube:hover {
-    background-color: rgba(255, 0, 0, 0.2);
-    border-color: #ff0000;
-}
-
-.footer-youtube img {
+.footer-insta img {
     width: 40px;
     height: 40px;
+}
 
-@media (max-width: 900px){
-    .showcase-grid{
+.footer-youtube img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+/* ==============================
+   TABLETS
+============================== */
+
+@media (max-width: 900px) {
+
+    .showcase-grid {
         grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .secao2,
+    .secao3 {
+        padding: 90px 5%;
+    }
+
+    .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==============================
+   CELULARES
+============================== */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px 12px;
+    }
+
+    .logotipo {
+        width: 52px;
+        height: 52px;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav ul {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        padding: 10px 8px;
+    }
+
+    nav ul li a {
+        font-size: 0.78rem;
+    }
+
+    .insta-icone {
+        width: 30px;
+        height: 30px;
+    }
+
+    section {
+        scroll-margin-top: 135px;
+    }
+
+    .secao1 {
+        min-height: 100svh;
+        padding: 160px 18px 40px;
+    }
+
+    h1 {
+        font-size: clamp(2.8rem, 12vw, 4rem);
+    }
+
+    .secao1 h2 {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .secao2,
+    .secao3 {
+        min-height: auto;
+        padding: 75px 20px;
+    }
+
+    .titulo-secao {
+        font-size: 1.7rem;
+    }
+
+    .subtitulo-secao {
+        font-size: 0.9rem;
+        margin-bottom: 30px;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .card {
+        padding: 26px 20px;
+    }
+
+    .card h3 {
+        font-size: 1.15rem;
+    }
+
+    .card p {
+        font-size: 0.9rem;
+    }
+
+    .showcase-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .barra-janela {
+        gap: 6px;
+        padding: 10px;
+    }
+
+    .bolinha {
+        width: 9px;
+        height: 9px;
+    }
+
+    .nome-arquivo {
+        font-size: 0.68rem;
+        margin-left: 4px;
+    }
+
+    .legenda-print {
+        font-size: 0.8rem;
+    }
+
+    .tech-item {
+        padding: 18px;
+    }
+
+    .tech-item h3 {
+        font-size: 1.1rem;
+    }
+
+    .tech-item p {
+        font-size: 0.88rem;
+    }
+
+    .tech-item:hover {
+        transform: none;
+    }
+
+    footer {
+        padding: 35px 20px;
+    }
+
+    footer p {
+        font-size: 0.8rem;
+        line-height: 1.6;
+    }
+
+    .footer-insta,
+    .footer-youtube {
+        width: 100%;
+        max-width: 300px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ==============================
+   CELULARES MUITO PEQUENOS
+============================== */
+
+@media (max-width: 360px) {
+
+    nav ul {
+        gap: 8px 10px;
+    }
+
+    nav ul li a {
+        font-size: 0.7rem;
+    }
+
+    .titulo-secao {
+        font-size: 1.5rem;
+    }
+
+    .card {
+        padding: 22px 16px;
     }
 }
