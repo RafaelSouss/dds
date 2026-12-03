@@ -50,7 +50,7 @@ nav ul {
     gap: 24px;
     list-style: none;
     align-items: center;
-    background-color: rgba(95, 95, 95, 0.4);
+    background-color: rgba(95, 95, 95, 0);
     padding: 10px 24px;
     border-radius: 12px;
     backdrop-filter: blur(20px);
