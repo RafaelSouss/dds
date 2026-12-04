@@ -1,7 +1,3 @@
-/* ==============================
-   CONFIGURAÇÕES GERAIS
-============================== */
-
 * {
     padding: 0;
     margin: 0;
@@ -20,10 +16,6 @@ img {
     max-width: 100%;
     height: auto;
 }
-
-/* ==============================
-   CABEÇALHO E MENU
-============================== */
 
 header {
     width: 100%;
@@ -85,10 +77,6 @@ nav ul li a:hover {
     object-fit: contain;
 }
 
-/* ==============================
-   SEÇÃO INICIAL
-============================== */
-
 section {
     width: 100%;
     display: flex;
@@ -121,12 +109,10 @@ h1 {
     margin: 0 auto;
 }
 
-/* ==============================
-   SEÇÕES 2 E 3
-============================== */
 
 .secao2,
-.secao3 {
+.secao3,
+.secao4 {
     min-height: 100vh;
     justify-content: center;
     align-items: center;
@@ -136,6 +122,12 @@ h1 {
 .secao3 {
     background-color: rgba(255, 255, 255, 0.02);
     border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.secao4 {
+    background-color: rgba(255, 255, 255, 0.01);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .container {
@@ -160,9 +152,6 @@ h1 {
     font-size: clamp(0.9rem, 2vw, 1.1rem);
 }
 
-/* ==============================
-   CARDS DE MOTIVOS
-============================== */
 
 .cards-grid {
     display: grid;
@@ -206,9 +195,59 @@ h1 {
     line-height: 1.6;
 }
 
-/* ==============================
-   SEÇÃO DE TECNOLOGIAS
-============================== */
+.videos-grid {
+    display: flex;
+    justify-content: center;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.video-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    width: 100%;
+}
+
+.video-card:hover {
+    transform: translateY(-6px);
+    border-color: #a855f7;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+}
+
+.video-wrapper video,
+.video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+    display: block;
+}
+
+.video-info {
+    padding: 24px;
+}
+
+.video-info h3 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+}
+
+.video-info p {
+    font-size: 0.92rem;
+    color: #cccccc;
+    line-height: 1.5;
+}
+
 
 .showcase-grid {
     display: grid;
@@ -323,9 +362,6 @@ h1 {
     line-height: 1.5;
 }
 
-/* ==============================
-   RODAPÉ
-============================== */
 
 footer {
     padding: 40px 6%;
@@ -380,9 +416,6 @@ footer p {
     object-fit: contain;
 }
 
-/* ==============================
-   TABLETS
-============================== */
 
 @media (max-width: 900px) {
 
@@ -392,7 +425,8 @@ footer p {
     }
 
     .secao2,
-    .secao3 {
+    .secao3,
+    .secao4 {
         padding: 90px 5%;
     }
 
@@ -401,9 +435,6 @@ footer p {
     }
 }
 
-/* ==============================
-   CELULARES
-============================== */
 
 @media (max-width: 600px) {
 
@@ -458,7 +489,8 @@ footer p {
     }
 
     .secao2,
-    .secao3 {
+    .secao3,
+    .secao4 {
         min-height: auto;
         padding: 75px 20px;
     }
