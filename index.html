@@ -76,7 +76,28 @@
     <section id="videos" class="secao4">
         <div class="container">
             <h2 class="titulo-secao">Veja o <span>DDS</span> em Ação</h2>
-            <p class="subtitulo-secao">Assista ao vídeo de divulgação e conheça mais sobre o nosso curso.</p>
+            <p class="subtitulo-secao">Use as setas para navegar pelos vídeos e conhecer mais sobre o nosso curso.</p>
+
+            <div class="carrossel-container">
+                <button class="seta-carrossel seta-esquerda" onclick="mudarVideo(-1)" aria-label="Vídeo anterior">&#10094;</button>
+
+                <div class="video-card" id="card-carrossel">
+                    <div class="video-wrapper" id="video-conteudo">
+                        <iframe src="https://www.youtube.com/embed/qKFJHYerqWs" title="Vídeo de Divulgação do Curso" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info" id="video-texto">
+                        <span class="badge" id="video-badge">Apresentação</span>
+                        <h3 id="video-titulo">Vídeo de Divulgação do Curso</h3>
+                        <p id="video-desc">Descubra o que espera por você nessa jornada incrível de desenvolvimento e programação.</p>
+                    </div>
+                </div>
+
+                <button class="seta-carrossel seta-direita" onclick="mudarVideo(1)" aria-label="Próximo vídeo">&#10095;</button>
+            </div>
+
+            <div class="indicadores" id="indicadores"></div>
+        </div>
+    </section>
 
             <div class="videos-grid">
                 <div class="video-card">
@@ -161,6 +182,96 @@
             <img src="imagens/instagram.png" alt="Instagram"> Siga @1tec.dds2026
         </a>
     </footer>
-        
+
+        <script>
+        const listaVideos = [
+            {
+                tipo: "youtube",
+                src: "https://www.youtube.com/embed/qKFJHYerqWs",
+                badge: "Apresentação",
+                titulo: "Vídeo de Divulgação do Curso",
+                desc: "Descubra o que espera por você nessa jornada incrível de desenvolvimento e programação."
+            },
+            {
+                tipo: "local",
+                src: "videos/videoplayback (2).mp4",
+                poster: "imagens/cururu.jpeg",
+                badge: "Na Prática",
+                titulo: "Projetos dos Alunos",
+                desc: "Veja como transformamos ideias e linhas de código em projetos reais durante as aulas."
+            }
+            // Para adicionar mais vídeos, basta copiar um bloco acima, colar aqui (com vírgula) e trocar os dados.
+        ];
+
+        let indiceAtual = 0;
+        let animando = false;
+
+        const card = document.getElementById("card-carrossel");
+        const wrapper = document.getElementById("video-conteudo");
+        const badge = document.getElementById("video-badge");
+        const titulo = document.getElementById("video-titulo");
+        const desc = document.getElementById("video-desc");
+        const indicadoresContainer = document.getElementById("indicadores");
+
+        function criarIndicadores() {
+            indicadoresContainer.innerHTML = "";
+            listaVideos.forEach((_, i) => {
+                const ponto = document.createElement("span");
+                ponto.className = "ponto" + (i === indiceAtual ? " ativo" : "");
+                ponto.onclick = () => irParaVideo(i);
+                indicadoresContainer.appendChild(ponto);
+            });
+        }
+
+        function atualizarVideo(novoIndice, direcao) {
+            if (animando) return;
+            animando = true;
+
+            const classeSaida = direcao > 0 ? "sair-esquerda" : "sair-direita";
+            const classeEntrada = direcao > 0 ? "entrar-direita" : "entrar-esquerda";
+
+            card.classList.add(classeSaida);
+
+            setTimeout(() => {
+                indiceAtual = novoIndice;
+                const video = listaVideos[indiceAtual];
+
+                if (video.tipo === "youtube") {
+                    wrapper.innerHTML = `<iframe src="${video.src}" title="${video.titulo}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+                } else {
+                    wrapper.innerHTML = `<video controls poster="${video.poster || ''}"><source src="${video.src}" type="video/mp4">Seu navegador não suporta vídeos.</video>`;
+                }
+
+                badge.textContent = video.badge;
+                titulo.textContent = video.titulo;
+                desc.textContent = video.desc;
+
+                criarIndicadores();
+
+                card.classList.remove(classeSaida);
+                card.classList.add(classeEntrada);
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        card.classList.remove(classeEntrada);
+                        animando = false;
+                    });
+                });
+            }, 300);
+        }
+
+        function mudarVideo(direcao) {
+            const novoIndice = (indiceAtual + direcao + listaVideos.length) % listaVideos.length;
+            atualizarVideo(novoIndice, direcao);
+        }
+
+        function irParaVideo(indice) {
+            if (indice === indiceAtual) return;
+            atualizarVideo(indice, indice > indiceAtual ? 1 : -1);
+        }
+
+        criarIndicadores();
+    </script>
+
 </body>
 </html>
