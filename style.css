@@ -600,3 +600,109 @@ footer p {
         padding: 22px 16px;
     }
 }
+
+/* ==============================
+   CARROSSEL DE VÍDEOS
+============================== */
+
+.carrossel-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.carrossel-container .video-card {
+    flex: 1;
+    max-width: 750px;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.video-card.sair-esquerda {
+    opacity: 0;
+    transform: translateX(-60px) scale(0.96);
+}
+
+.video-card.sair-direita {
+    opacity: 0;
+    transform: translateX(60px) scale(0.96);
+}
+
+.video-card.entrar-direita {
+    opacity: 0;
+    transform: translateX(60px) scale(0.96);
+    transition: none;
+}
+
+.video-card.entrar-esquerda {
+    opacity: 0;
+    transform: translateX(-60px) scale(0.96);
+    transition: none;
+}
+
+.seta-carrossel {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background-color: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    color: white;
+    font-size: 1.4rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.3s, border-color 0.3s, transform 0.25s;
+}
+
+.seta-carrossel:hover {
+    background-color: rgba(168, 85, 247, 0.3);
+    border-color: #a855f7;
+    transform: scale(1.1);
+}
+
+.seta-carrossel:active {
+    transform: scale(0.95);
+}
+
+.indicadores {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.ponto {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.ponto.ativo {
+    width: 28px;
+    border-radius: 10px;
+    background-color: #a855f7;
+}
+
+@media (max-width: 600px) {
+    .carrossel-container {
+        gap: 10px;
+    }
+
+    .seta-carrossel {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+}
+
